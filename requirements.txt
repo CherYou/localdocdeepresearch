@@ -1,0 +1,46 @@
+# 深度学习框架
+paddlepaddle-gpu>=2.6.0
+paddlenlp>=2.8.0
+
+# ERNIE模型调用
+openai>=1.0.0  # 用于调用ERNIE API
+
+# 向量数据库和检索
+faiss-cpu>=1.8.0
+# faiss-gpu  # 如果使用GPU版本
+
+# 嵌入模型
+sentence-transformers>=2.2.2
+
+# 知识图谱
+networkx>=3.1
+
+# OCR和PDF处理
+paddleocr>=2.7.0
+PyMuPDF>=1.23.0  # fitz
+pdfplumber>=0.10.0
+pdf2image>=1.16.3
+
+# 图像处理
+Pillow>=10.0.0
+opencv-python>=4.8.0
+
+# 大模型推理
+vllm>=0.3.0  # 端侧部署
+
+# 前端界面
+gradio>=4.0.0
+
+# 数据处理
+numpy>=1.24.0
+pandas>=2.0.0
+tqdm>=4.65.0
+
+# 工具库
+pyyaml>=6.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# 日志
+loguru>=0.7.0
+

@@ -1,0 +1,137 @@
+# Deep Research System 配置文件
+
+# 模型配置
+models:
+  # Planning Agent 模型配置
+  planning_agent:
+    model_name: "ERNIE-4.5-21B-A3B-Thinking"
+    max_tokens: 131072  # 128K context window
+    temperature: 0.7
+    
+  # Search Agent 模型配置
+  search_agent:
+    model_name: "ERNIE-4.5-VL-28B-A3B"
+    max_tokens: 32768
+    temperature: 0.5
+    
+  # Generation Agent 模型配置
+  generation_agent:
+    model_name: "ERNIE-4.5-VL-28B-A3B"
+    max_tokens: 32768
+    temperature: 0.7
+    
+  # 嵌入模型配置
+  embedding:
+    model_name: "BAAI/bge-m3"
+    max_length: 8192
+    batch_size: 32
+
+# 知识库配置
+knowledge_base:
+  # 向量数据库路径
+  vector_db_path: "./data/vector_db"
+  
+  # 知识图谱路径
+  knowledge_graph_path: "./data/knowledge_graph"
+  
+  # 文档路径
+  documents_path: "./data/documents"
+  
+  # 向量维度
+  embedding_dim: 1024
+  
+  # Faiss索引类型 (Flat, IVFFlat, HNSW)
+  faiss_index_type: "IVFFlat"
+  
+  # 检索参数
+  top_k: 10
+  similarity_threshold: 0.7
+
+# 文档处理配置
+document_processing:
+  # 支持的文件类型
+  supported_formats: ["pdf"]
+  
+  # 文本分块参数
+  chunk_size: 512
+  chunk_overlap: 50
+  
+  # OCR配置
+  ocr:
+    use_gpu: true
+    lang: "ch"  # ch, en
+  
+  # 命名实体识别配置
+  ner:
+    # 模式选择: rules (规则方法), ernie_api (远程API), ernie_local (本地vLLM)
+    mode: "rules"  # 默认使用规则方法
+    
+    # ERNIE API配置（mode为ernie_api时使用）
+    api_key: "your_api_key_here"
+    base_url: "https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat"
+    model_name: "ernie-4.5-8k-latest"  # ernie-4.5-8k-latest, ernie-4.5-128k-latest
+    
+    # 本地vLLM配置（mode为ernie_local时使用）
+    local_model_path: "/path/to/your/local/model"  # 例如: /share/project/models/Qwen/Qwen3-32B
+    tensor_parallel_size: 1  # GPU并行数量
+    
+  # 实体类型
+  entity_types:
+    - title
+    - research_background
+    - classification_tags
+    - key_contributions
+    - methodology
+    - datasets
+    - results
+    - metrics
+    - formulas
+    - algorithm
+    - figure
+    - table
+    - limitations
+
+# 多智能体系统配置
+deep_research:
+  # DAG最大深度
+  max_dag_depth: 5
+  
+  # 每个节点最大子问题数
+  max_sub_questions: 5
+  
+  # 检索策略
+  retrieval_strategy: "hybrid"  # vector, graph, hybrid
+  
+  # 报告格式
+  report_format: "markdown"  # markdown, html, pdf
+
+# vLLM部署配置
+vllm:
+  # GPU设备
+  tensor_parallel_size: 1
+  
+  # 推理配置
+  max_num_seqs: 256
+  max_model_len: 32768
+  
+  # 内存优化
+  gpu_memory_utilization: 0.9
+
+# Gradio界面配置
+gradio:
+  # 服务器配置
+  server_name: "0.0.0.0"
+  server_port: 7860
+  
+  # 界面主题
+  theme: "default"
+  
+  # 是否分享公开链接
+  share: false
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "./logs/system.log"
+  rotation: "100 MB"
+
